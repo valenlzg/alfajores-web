@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alfajores po Anelysss - Ultimate Gothic</title>
+    <link href="https://fonts.googleapis.com/css2?family=MedievalSharp&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* --- ESTILOS GENERALES --- */
+        :root {
+            --bg-color: #050505;
+            --text-color: #d4c5b4; 
+            --accent-red: #720e16; 
+            --font-title: 'UnifrakturCook', cursive; 
+            --font-readable: 'MedievalSharp', cursive; 
+        }
+
+        body {
+            margin: 0; padding: 0;
+            background-color: var(--bg-color); color: var(--text-color);
+            font-family: var(--font-readable); overflow-x: hidden; min-height: 100vh;
+            background-image: radial-gradient(circle at center, rgba(26,26,26,0.8) 0%, #000000 100%),
+                url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 5 L20 35 M5 20 L35 20' stroke='%231a1a1a' stroke-width='1' fill='none' opacity='0.3'/%3E%3C/svg%3E");
+        }
+
+        .chains-top {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cpath d='M50,0 C55,10 55,30 50,40 C45,30 45,10 50,0 Z M50,40 C55,50 55,70 50,80 C45,70 45,50 50,40 Z M50,80 C55,90 55,110 50,120 C45,110 45,90 50,80 Z' fill='none' stroke='%23333' stroke-width='3'/%3E%3C/svg%3E");
+            background-repeat: repeat-x; opacity: 0.6; z-index: 0;
+        }
+
+        header {
+            text-align: center; padding: 6rem 1rem 2rem 1rem;
+            position: relative; z-index: 10; border-bottom: 2px solid #222;
+        }
+
+        h1 {
+            font-family: var(--font-title); font-size: 4rem; color: var(--accent-red);
+            text-shadow: 4px 4px 0px #000; margin: 0; letter-spacing: 2px; line-height: 1.1;
+        }
+
+        .chaos-container {
+            position: relative; width: 100%; max-width: 1200px; height: 80vh;
+            margin: 2rem auto; overflow: hidden;
+        }
+
+        /* Cruces de fondo */
+        .gothic-fill {
+            position: absolute; z-index: 1; opacity: 0.3; pointer-events: none;
+            filter: drop-shadow(3px 3px 2px rgba(0,0,0,0.8));
+        }
+        .fill-s { width: 60px; height: 60px; }
+        .fill-m { width: 120px; height: 120px; }
+        .fill-l { width: 200px; height: 200px; }
+
+        /* FOTOS PRINCIPALES */
+        .collage-item {
+            position: absolute; transition: transform 0.1s, z-index 0.3s;
+            padding: 10px; background: #111; border: 2px solid #333;
+            box-shadow: 5px 10px 20px rgba(0,0,0,0.8);
+            cursor: pointer; /* Manito para indicar click en TODAS */
+        }
+        
+        /* Efecto al presionar (click) */
+        .collage-item:active {
+            transform: scale(0.95) !important;
+        }
+
+        .collage-item:hover {
+            z-index: 100 !important; transform: scale(1.05) !important;
+            border-color: var(--accent-red);
+        }
+        .collage-item img {
+            display: block; max-width: 100%; height: auto;
+            filter: contrast(110%) sepia(20%) brightness(90%);
+        }
+        .caption {
+            font-family: var(--font-readable); text-align: center;
+            font-size: 1.2rem; margin-top: 8px; color: var(--accent-red);
+            font-weight: bold; text-shadow: 1px 1px 2px #000;
+        }
+
+        /* POSICIONES */
+        .item-center-batman {
+            top: 50%; left: 50%; transform: translate(-50%, -50%);
+            z-index: 50; width: 300px; border: 4px double var(--accent-red);
+        }
+        .item-center-batman img { border-radius: 50%; border: 3px solid #111; }
+        
+        .item-kokichi { top: 5%; left: 5%; width: 250px; transform: rotate(-8deg); z-index: 10; }
+        .item-snake-salute { bottom: 10%; right: 10%; width: 280px; transform: rotate(5deg); z-index: 20; }
+        
+        .item-bunny {
+            top: -40px; right: -30px; width: 180px; transform: rotate(25deg);
+            z-index: 5; opacity: 0.8; border-color: transparent; background: transparent;
+        }
+        .item-bunny:hover { opacity: 1; top: 0; right: 0; }
+
+        footer {
+            text-align: center; padding: 3rem 2rem; margin-top: 4rem;
+            color: #666; background-color: #080808; border-top: 2px solid #222;
+            position: relative; z-index: 10;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .chaos-container { height: auto; display: flex; flex-direction: column; align-items: center; padding-top: 50px; }
+            .collage-item { position: relative; top: auto !important; left: auto !important; transform: none !important; margin-bottom: 30px; width: 80%; }
+            .item-bunny { position: absolute; top: 0 !important; right: -20px !important; width: 100px; }
+            .item-center-batman { order: 1; }
+            .gothic-fill { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="chains-top"></div>
+    <header>
+        <h1>Vamos x unos alfajores po anelysss</h1>
+    </header>
+
+    <div class="chaos-container">
+        
+        <svg class="gothic-fill fill-m" style="top: 15%; left: 28%; transform: rotate(15deg);" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#720e16"><path d="M11 2h2v6h6v2h-6v12h-2v-12h-6v-2h6z"/></svg>
+        <svg class="gothic-fill fill-l" style="top: 5%; right: 20%; transform: rotate(-10deg);" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#333"><path d="M10 2h4v6h8v4h-8v10h-4v-10h-8v-4h8z"/></svg>
+        <svg class="gothic-fill fill-s" style="top: 45%; left: 10%; transform: rotate(30deg);" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#555"><path d="M11 2h2v6h6v2h-6v12h-2v-12h-6v-2h6z"/></svg>
+        <svg class="gothic-fill fill-m" style="top: 50%; right: 15%; transform: rotate(-25deg);" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#720e16"><path d="M10 2h4v6h8v4h-8v10h-4v-10h-8v-4h8z"/></svg>
+        <svg class="gothic-fill fill-l" style="bottom: 10%; left: 5%; transform: rotate(-5deg);" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#222"><path d="M11 2h2v6h6v2h-6v12h-2v-12h-6v-2h6z"/></svg>
+        <svg class="gothic-fill fill-s" style="bottom: 25%; left: 40%; transform: rotate(45deg);" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#444"><path d="M10 2h4v6h8v4h-8v10h-4v-10h-8v-4h8z"/></svg>
+        <svg class="gothic-fill fill-m" style="bottom: 5%; right: 35%; transform: rotate(10deg);" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#600"><path d="M11 2h2v6h6v2h-6v12h-2v-12h-6v-2h6z"/></svg>
+
+        <div class="collage-item item-center-batman confetti-trigger">
+            <img src="batman.jpg" alt="Batman Coffee">
+            <div class="caption">ALFAJORES SII</div>
+        </div>
+
+        <div class="collage-item item-kokichi confetti-trigger">
+            <img src="kokichi.jpg" alt="Kokichi Oma">
+        </div>
+
+        <div class="collage-item item-snake-salute confetti-trigger">
+            <img src="snake1.png" alt="Big Boss Saludo">
+            <div class="caption">Misión: Alfajor</div>
+        </div>
+
+        <div class="collage-item item-bunny confetti-trigger">
+            <img src="snake2.png" alt="Big Boss Conejo Táctico">
+        </div>
+    </div>
+
+    <footer>
+        <p>† olaolaprobandoprobando †</p>
+    </footer>
+
+    <script>
+        // Seleccionamos TODOS los elementos que tengan la clase 'confetti-trigger'
+        const triggers = document.querySelectorAll('.confetti-trigger');
+
+        // A cada uno le agregamos el evento click
+        triggers.forEach(element => {
+            element.addEventListener('click', (e) => {
+                
+                // Configuración del Confeti Gótico
+                confetti({
+                    particleCount: 100,
+                    spread: 80,
+                    origin: { y: 0.6 },
+                    // Colores: Rojo sangre, negro, hueso, blanco
+                    colors: ['#720e16', '#000000', '#d4c5b4', '#ffffff'], 
+                    disableForReducedMotion: true
+                });
+
+                console.log("¡BOOM! Explosión gótica activada.");
+            });
+        });
+    </script>
+</body>
+</html>
