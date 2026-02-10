@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ola anelys:v</title>
-    <link href="https://fonts.googleapis.com/css2?family=MedievalSharp&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+    <title>🦇 Misión Especial: Alfajores 🦇</title>
     
+    <link href="https://fonts.googleapis.com/css2?family=MedievalSharp&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
     <style>
@@ -42,12 +42,13 @@
             text-shadow: 4px 4px 0px #000; margin: 0; letter-spacing: 2px; line-height: 1.1;
         }
 
+        /* --- CONTENEDOR ESCRITORIO --- */
         .chaos-container {
             position: relative; width: 100%; max-width: 1200px; height: 80vh;
             margin: 2rem auto; overflow: hidden;
         }
 
-        /* Cruces de fondo */
+        /* Cruces de fondo (solo escritorio) */
         .gothic-fill {
             position: absolute; z-index: 1; opacity: 0.3; pointer-events: none;
             filter: drop-shadow(3px 3px 2px rgba(0,0,0,0.8));
@@ -56,19 +57,14 @@
         .fill-m { width: 120px; height: 120px; }
         .fill-l { width: 200px; height: 200px; }
 
-        /* FOTOS PRINCIPALES */
+        /* FOTOS (Base) */
         .collage-item {
             position: absolute; transition: transform 0.1s, z-index 0.3s;
             padding: 10px; background: #111; border: 2px solid #333;
             box-shadow: 5px 10px 20px rgba(0,0,0,0.8);
-            cursor: pointer; /* Manito para indicar click en TODAS */
+            cursor: pointer; 
         }
-        
-        /* Efecto al presionar (click) */
-        .collage-item:active {
-            transform: scale(0.95) !important;
-        }
-
+        .collage-item:active { transform: scale(0.95) !important; }
         .collage-item:hover {
             z-index: 100 !important; transform: scale(1.05) !important;
             border-color: var(--accent-red);
@@ -83,7 +79,7 @@
             font-weight: bold; text-shadow: 1px 1px 2px #000;
         }
 
-        /* POSICIONES */
+        /* POSICIONES ESCRITORIO */
         .item-center-batman {
             top: 50%; left: 50%; transform: translate(-50%, -50%);
             z-index: 50; width: 300px; border: 4px double var(--accent-red);
@@ -92,7 +88,6 @@
         
         .item-kokichi { top: 5%; left: 5%; width: 250px; transform: rotate(-8deg); z-index: 10; }
         .item-snake-salute { bottom: 10%; right: 10%; width: 280px; transform: rotate(5deg); z-index: 20; }
-        
         .item-bunny {
             top: -40px; right: -30px; width: 180px; transform: rotate(25deg);
             z-index: 5; opacity: 0.8; border-color: transparent; background: transparent;
@@ -105,13 +100,52 @@
             position: relative; z-index: 10;
         }
 
+        /* --- CORRECCIÓN PARA CELULARES (RESPONSIVE) --- */
         @media (max-width: 768px) {
-            h1 { font-size: 2.5rem; }
-            .chaos-container { height: auto; display: flex; flex-direction: column; align-items: center; padding-top: 50px; }
-            .collage-item { position: relative; top: auto !important; left: auto !important; transform: none !important; margin-bottom: 30px; width: 80%; }
-            .item-bunny { position: absolute; top: 0 !important; right: -20px !important; width: 100px; }
-            .item-center-batman { order: 1; }
-            .gothic-fill { display: none; }
+            
+            /* Título más pequeño */
+            h1 { font-size: 2.5rem !important; padding: 0 10px; }
+            header { padding-top: 4rem; padding-bottom: 1rem; }
+
+            /* El contenedor deja de ser fijo y se vuelve una columna flexible */
+            .chaos-container { 
+                height: auto !important; 
+                display: flex !important; 
+                flex-direction: column !important; 
+                align-items: center !important; 
+                padding-top: 20px;
+                padding-bottom: 50px;
+                overflow: visible !important;
+            }
+
+            /* Las fotos pierden la posición absoluta y se apilan */
+            .collage-item { 
+                position: relative !important; 
+                top: auto !important; 
+                left: auto !important; 
+                right: auto !important; 
+                bottom: auto !important; 
+                transform: none !important; /* Quitamos rotaciones locas para que se lea bien */
+                margin-bottom: 40px; 
+                width: 85% !important; /* Ocupan casi todo el ancho */
+                max-width: 350px;
+            }
+
+            /* Batman primero y centrado */
+            .item-center-batman { 
+                order: -1; /* Lo pone primero en la lista */
+                margin-bottom: 50px;
+                width: 250px !important;
+            }
+
+            /* Ocultamos decoraciones que estorban en pantalla chica */
+            .gothic-fill { display: none !important; }
+            .item-bunny { 
+                position: relative !important;
+                top: auto !important; right: auto !important;
+                opacity: 1 !important;
+                width: 60% !important;
+            }
         }
     </style>
 </head>
@@ -151,28 +185,18 @@
     </div>
 
     <footer>
-        <p>† olaolaprobandoprobando †</p>
+        <p>† olaolaolaola †</p>
     </footer>
 
     <script>
-        // Seleccionamos TODOS los elementos que tengan la clase 'confetti-trigger'
         const triggers = document.querySelectorAll('.confetti-trigger');
-
-        // A cada uno le agregamos el evento click
         triggers.forEach(element => {
             element.addEventListener('click', (e) => {
-                
-                // Configuración del Confeti Gótico
                 confetti({
-                    particleCount: 100,
-                    spread: 80,
-                    origin: { y: 0.6 },
-                    // Colores: Rojo sangre, negro, hueso, blanco
+                    particleCount: 100, spread: 80, origin: { y: 0.6 },
                     colors: ['#720e16', '#000000', '#d4c5b4', '#ffffff'], 
                     disableForReducedMotion: true
                 });
-
-                console.log("¡BOOM! Explosión gótica activada.");
             });
         });
     </script>
